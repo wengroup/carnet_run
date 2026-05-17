@@ -1,0 +1,5 @@
+commit b85b4c39a5286ad0356b76b71b3416a5eef077db
+Author: Mingjian Wen <wenxx151@gmail.com>
+Date:   Tue Jul 29 19:56:24 2025 +0800
+
+    Add energy/atom to predict op

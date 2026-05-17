@@ -1,0 +1,88 @@
+data:
+  r_cut: 6.0
+  test_batch_size: 20
+  testset_filename: /public/home/mjwen/playground/carten_playground/dataset/ethanol_tensor/20250701/ethanol_test.json
+  train_batch_size: 20
+  trainset_filename: /public/home/mjwen/playground/carten_playground/dataset/ethanol_tensor/20250701/ethanol_train.json
+  val_batch_size: 20
+  valset_filename: /public/home/mjwen/playground/carten_playground/dataset/ethanol_tensor/20250701/ethanol_val.json
+default_dtype: float32
+ema:
+  beta: 0.99
+  include_online_model: false
+  power: 0.75
+  update_after_step: 100
+  update_every: 1
+loss:
+  energy_ratio: 1.0
+  forces_ratio: 1.0
+  normalize: true
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.CosineAnnealingLR
+  init_args:
+    T_max: 2000
+metrics:
+  normalize: false
+  type: mae
+  validation_start_epoch: 0
+model:
+  F: 64
+  activation: null
+  atomic_moment_mode: vanilla
+  last_layer_activation: false
+  layer_norm: false
+  max_L: 3
+  max_chebyshev_degree: 8
+  max_degree: 3
+  num_average_neigh: auto
+  num_layers: 2
+  output_mlp_hidden_layers:
+  - 64
+  - 64
+  radial_mlp_hidden_layers:
+  - 64
+  - 64
+  residual: true
+  tp_path_mode: full
+  use_linear_channel_input: false
+  use_linear_channel_residual: true
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args:
+    lr: 0.002
+    weight_decay: 1.0e-08
+restore_checkpoint: null
+seed_everything: 35
+trainer:
+  accelerator: gpu
+  callbacks:
+  - class_path: lightning.pytorch.callbacks.ModelSummary
+    init_args:
+      max_depth: -1
+  - class_path: lightning.pytorch.callbacks.LearningRateMonitor
+    init_args:
+      logging_interval: null
+  - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+    init_args:
+      mode: min
+      monitor: val_ema/mae_e
+      save_top_k: 3
+      verbose: false
+  - class_path: lightning.pytorch.callbacks.EarlyStopping
+    init_args:
+      mode: min
+      monitor: val_ema/mae_e
+      patience: 400
+      verbose: true
+  check_val_every_n_epoch: 1
+  detect_anomaly: false
+  gradient_clip_val: 100.0
+  inference_mode: false
+  log_every_n_steps: 50
+  logger:
+    class_path: lightning.pytorch.loggers.wandb.WandbLogger
+    init_args:
+      project: 250730_ethanol-EF
+  max_epochs: 2000
+  num_nodes: 1
+wandb_base_url: https://api.bandw.top

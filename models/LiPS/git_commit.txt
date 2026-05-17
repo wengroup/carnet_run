@@ -1,0 +1,5 @@
+commit 6220d97748c9ee21285b0d78380b12735bddc96c
+Author: Mingjian Wen <wenxx151@gmail.com>
+Date:   Sun Aug 24 19:42:02 2025 +0800
+
+    Update comments in training scripts

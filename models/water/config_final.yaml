@@ -1,0 +1,90 @@
+data:
+  r_cut: 5.0
+  test_batch_size: 20
+  testset_filename: /public/home/mjwen/playground/carten_playground/dataset/water/20240923/test_water.json
+  train_batch_size: 4
+  trainset_filename: /public/home/mjwen/playground/carten_playground/dataset/water/20240923/train_water.json
+  val_batch_size: 20
+  valset_filename: /public/home/mjwen/playground/carten_playground/dataset/water/20240923/val_water.json
+default_dtype: float32
+ema:
+  beta: 0.999
+  include_online_model: false
+  power: 0.75
+  update_after_step: 1000
+  update_every: 1
+loss:
+  energy_ratio: 10.0
+  forces_ratio: 1.0
+  normalize: true
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.CosineAnnealingLR
+  init_args:
+    T_max: 2000
+metrics:
+  normalize: true
+  type: mse
+  validation_start_epoch: 0
+model:
+  F: 48
+  element_bias: true
+  max_L: 2
+  max_chebyshev_degree: 8
+  max_degree: 3
+  num_average_neigh: auto
+  num_layers: 3
+  output_mlp_hidden_layers:
+  - 48
+  - 48
+  radial_mlp_hidden_layers:
+  - 48
+  - 48
+  radial_part_type: 1
+  residual: true
+  tp_path_mode: camp
+  use_atomic_dependent_weight: true
+  use_linear_channel_hyper: false
+  use_linear_channel_input: false
+  use_linear_channel_residual: true
+  use_zbl: false
+  zbl_trainable: true
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args:
+    lr: 0.001
+    weight_decay: 1.0e-08
+restore_checkpoint: null
+seed_everything: 35
+trainer:
+  accelerator: gpu
+  callbacks:
+  - class_path: lightning.pytorch.callbacks.ModelSummary
+    init_args:
+      max_depth: -1
+  - class_path: lightning.pytorch.callbacks.LearningRateMonitor
+    init_args:
+      logging_interval: null
+  - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+    init_args:
+      mode: min
+      monitor: val_ema/mse_e
+      save_top_k: 3
+      verbose: false
+  - class_path: lightning.pytorch.callbacks.EarlyStopping
+    init_args:
+      mode: min
+      monitor: val_ema/mse_e
+      patience: 1000
+      verbose: true
+  check_val_every_n_epoch: 1
+  detect_anomaly: false
+  gradient_clip_val: 100.0
+  inference_mode: false
+  log_every_n_steps: 50
+  logger:
+    class_path: lightning.pytorch.loggers.wandb.WandbLogger
+    init_args:
+      project: 250824_water_production
+  max_epochs: 2000
+  num_nodes: 1
+wandb_base_url: https://api.bandw.top
